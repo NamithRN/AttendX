@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ATTENDX — Animated Install Guide</title>
+<style>
+  :root{--bg:#070B14;--panel:#0F172A;--line:#1E293B;--cyan:#22D3EE;--violet:#A78BFA;--pink:#F472B6;--green:#34D399;--amber:#FBBF24;--text:#E2E8F0;--dim:#94A3B8}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+  a{color:var(--cyan)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  /* ambient */
+  .orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none;z-index:0}
+  .orb.a{width:420px;height:420px;background:#0EA5E9;top:-120px;left:-120px;animation:drift 12s ease-in-out infinite alternate}
+  .orb.b{width:460px;height:460px;background:#7C3AED;bottom:-160px;right:-140px;animation:drift 14s ease-in-out infinite alternate-reverse}
+  @keyframes drift{to{transform:translate(60px,40px) scale(1.08)}}
+  /* hero */
+  header{position:relative;z-index:1;text-align:center;padding:84px 0 36px}
+  .pill{display:inline-flex;gap:8px;align-items:center;border:1px solid #155E75;background:#082F3A;color:var(--cyan);padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.14em}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+  h1{font-size:clamp(56px,10vw,118px);line-height:.95;margin:22px 0 10px;font-weight:900;letter-spacing:-.02em;
+     background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink),var(--cyan));background-size:300% 100%;
+     -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+  @keyframes sheen{to{background-position:300% 0}}
+  .sub{font-size:clamp(18px,2.6vw,26px);color:var(--dim);max-width:720px;margin:0 auto}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0}
+  .badge{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .btn{border-radius:999px;padding:13px 24px;font-weight:800;text-decoration:none;font-size:15px;transition:.25s}
+  .btn.primary{background:linear-gradient(90deg,var(--cyan),var(--violet));color:#04121A}
+  .btn.primary:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(34,211,238,.35)}
+  .btn.ghost{border:1px solid var(--line);color:var(--text);background:rgba(15,23,42,.6)}
+  .btn.ghost:hover{transform:translateY(-3px);border-color:var(--cyan)}
+  /* face scan */
+  .scanbox{position:relative;width:min(320px,80vw);margin:44px auto 0;aspect-ratio:1}
+  .face{position:absolute;inset:12%;border:3px solid var(--text);border-radius:50%;background:radial-gradient(circle at 50% 30%,#1E293B,#0B1226)}
+  .face::before{content:"";position:absolute;left:18%;right:18%;top:8%;height:22%;border-top:6px solid var(--violet);border-radius:50%}
+  .eye{position:absolute;top:42%;width:11%;height:8%;background:var(--text);border-radius:50%}
+  .eye.l{left:28%}.eye.r{right:28%}
+  .mouth{position:absolute;left:38%;right:38%;top:64%;height:12%;border-bottom:4px solid var(--text);border-radius:50%}
+  .corner{position:absolute;width:34px;height:34px;border:4px solid var(--cyan)}
+  .c1{top:0;left:0;border-right:0;border-bottom:0}.c2{top:0;right:0;border-left:0;border-bottom:0}
+  .c3{bottom:0;left:0;border-right:0;border-top:0}.c4{bottom:0;right:0;border-left:0;border-top:0}
+  .scanline{position:absolute;left:2%;right:2%;height:4px;background:var(--cyan);box-shadow:0 0 18px var(--cyan);animation:scan 3s ease-in-out infinite}
+  @keyframes scan{0%,100%{top:4%}50%{top:94%}}
+  .result{position:absolute;left:50%;transform:translateX(-50%);bottom:-22px;white-space:nowrap;background:#052E22;border:1px solid var(--green);color:var(--green);font-family:ui-monospace,monospace;font-weight:800;padding:9px 18px;border-radius:999px;animation:blink 3s infinite}
+  @keyframes blink{50%{opacity:.55}}
+  /* sections */
+  section{position:relative;z-index:1;padding:56px 0 8px}
+  h2{font-size:clamp(28px,4vw,42px);margin:0 0 8px}
+  h2 .grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--dim);font-size:17px;max-width:760px}
+  .reveal{opacity:0;transform:translateY(26px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  /* terminal */
+  .term{background:#0B1226;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .termbar{display:flex;align-items:center;gap:8px;padding:13px 16px;background:#0F1B33;border-bottom:1px solid var(--line)}
+  .dot{width:12px;height:12px;border-radius:50%}
+  .termbar span{margin-left:8px;color:var(--dim);font-size:13px}
+  .run{margin-left:auto;background:linear-gradient(90deg,var(--cyan),var(--violet));border:0;color:#04121A;font-weight:800;border-radius:999px;padding:8px 18px;cursor:pointer}
+  .run:hover{filter:brightness(1.1)}
+  pre{margin:0;padding:22px;min-height:330px;font:15px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+  .p{color:var(--cyan);font-weight:700}.ok{color:var(--green)}.dim{color:var(--dim)}.amber{color:var(--amber)}.vio{color:var(--violet)}
+  .cursor{display:inline-block;width:9px;height:18px;background:var(--cyan);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:22px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;transition:.3s}
+  .step:hover{transform:translateY(-5px);border-color:var(--cyan)}
+  .step .ic{font-size:30px}.step b{display:block;margin:10px 0 4px}.step p{margin:0;color:var(--dim);font-size:13px}
+  .step .tick{float:right;color:var(--green);font-weight:900;opacity:0;transform:scale(.4);transition:.4s}
+  .step.done .tick{opacity:1;transform:scale(1)}
+  .step.done{border-color:#065F46}
+  /* checklist + cards */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .card h3{margin-top:0}
+  .check{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .check li{display:flex;gap:10px;align-items:flex-start;color:var(--dim)}
+  .check li b{color:var(--text)}
+  .check .box{flex:0 0 auto;width:22px;height:22px;border-radius:7px;border:2px solid var(--cyan);display:grid;place-items:center;color:var(--green);font-weight:900;cursor:pointer;user-select:none}
+  .check li.done .box{background:#052E22}
+  .check li.done span{text-decoration:line-through;opacity:.6}
+  code{background:#1E293B;padding:2px 7px;border-radius:6px;font-size:.92em}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:10px 0}
+  summary{cursor:pointer;font-weight:700}
+  details p{color:var(--dim)}
+  footer{position:relative;z-index:1;text-align:center;color:var(--dim);padding:70px 0 40px}
+  .marquee{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:14px 0;color:var(--dim);font-weight:700;letter-spacing:.12em}
+  .marquee div{display:inline-block;animation:mq 22s linear infinite}
+  @keyframes mq{to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div>
+
+<header class="wrap">
+  <span class="pill"><i></i> LOCAL-FIRST · OFFLINE · PRIVACY-FIRST</span>
+  <h1>ATTENDX</h1>
+  <p class="sub">Intelligent classroom attendance with face recognition, QR &amp; manual fallback — running 100% on your classroom laptop. No cloud. No paid APIs.</p>
+  <div class="badges">
+    <span class="badge">🐍 Python 3.13</span><span class="badge">⚛️ React 19</span><span class="badge">⚡ FastAPI</span>
+    <span class="badge">👁️ OpenCV + ONNX</span><span class="badge">🗄️ SQLite</span><span class="badge">🔒 Encrypted biometrics</span>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#install">▶ Start installing (5 min)</a>
+    <a class="btn ghost" href="#how">How it works</a>
+  </div>
+  <div class="scanbox" aria-hidden="true">
+    <div class="face"><div class="eye l"></div><div class="eye r"></div><div class="mouth"></div></div>
+    <div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div>
+    <div class="scanline"></div><div class="result">✓ PRESENT · 98.2%</div>
+  </div>
+</header>
+
+<div class="marquee"><div>FACE RECOGNITION ✦ QR ATTENDANCE ✦ MANUAL ROLL CALL ✦ OFFLINE-FIRST ✦ PRIVACY-FIRST ✦ CSV &amp; PDF REPORTS ✦&nbsp;</div></div>
+
+<section id="install" class="wrap reveal">
+  <h2>Install in <span class="grad">one click</span> — watch it happen 👇</h2>
+  <p class="lead">This is a live simulation of <code>setup_windows.ps1</code>. Press <b>Run setup</b> and watch the five steps complete. On your real machine, the same script does this for real.</p>
+  <div class="term" style="margin-top:22px">
+    <div class="termbar"><span class="dot" style="background:#F87171"></span><span class="dot" style="background:#FBBF24"></span><span class="dot" style="background:#34D399"></span><span>PowerShell — ATTENDX Setup</span><button class="run" id="runBtn">▶ Run setup</button></div>
+    <pre id="term"></pre>
+  </div>
+  <div class="steps" id="steps">
+    <div class="step" data-step="1"><span class="tick">✓</span><div class="ic">🐍</div><b>Virtual env</b><p>Isolated Python — nothing pollutes your system.</p></div>
+    <div class="step" data-step="2"><span class="tick">✓</span><div class="ic">📦</div><b>Packages</b><p>FastAPI, OpenCV, ONNX Runtime &amp; friends.</p></div>
+    <div class="step" data-step="3"><span class="tick">✓</span><div class="ic">🧠</div><b>AI models</b><p>YuNet + SFace downloaded once (~39 MB).</p></div>
+    <div class="step" data-step="4"><span class="tick">✓</span><div class="ic">🗄️</div><b>Database</b><p>SQLite created with admin &amp; teacher accounts.</p></div>
+    <div class="step" data-step="5"><span class="tick">✓</span><div class="ic">🌐</div><b>Frontend</b><p>React app built &amp; ready to serve.</p></div>
+  </div>
+</section>
+
+<section id="how" class="wrap reveal">
+  <h2>Before you start — <span class="grad">2-minute checklist</span></h2>
+  <p class="lead">Tick each item as you go. You only need internet <b>once</b>, during setup.</p>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card">
+      <h3>✅ You need</h3>
+      <ul class="check" id="checks">
+        <li><span class="box">✓</span><span><b>Windows 10/11</b> laptop (any classroom PC works)</span></li>
+        <li><span class="box">✓</span><span><b>Python 3.13</b> — download from python.org, tick <i>“Add to PATH”</i></span></li>
+        <li><span class="box">✓</span><span><b>Node.js 20+</b> — download from nodejs.org (LTS)</span></li>
+        <li><span class="box">✓</span><span><b>Git</b> — to clone this repo (or download ZIP)</span></li>
+        <li><span class="box">✓</span><span><b>Webcam</b> — built-in is fine; USB works too</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🚫 You do NOT need</h3>
+      <ul class="check">
+        <li><span class="box">✕</span><span>No cloud account or API keys</span></li>
+        <li><span class="box">✕</span><span>No paid subscription of any kind</span></li>
+        <li><span class="box">✕</span><span>No GPU — CPU-only AI runs on any laptop</span></li>
+        <li><span class="box">✕</span><span>No coding experience — the script does it all</span></li>
+      </ul>
+      <p style="color:var(--dim)">Total time: <b style="color:var(--text)">~5–10 minutes</b>, mostly waiting while packages download. ☕</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <h2>First login — <span class="grad">you're in!</span> 🎉</h2>
+  <p class="lead">After setup, run <code>.\start_attendx.ps1</code> and your browser opens at <code>http://127.0.0.1:8000</code>.</p>
+  <div class="grid2" style="margin-top:20px">
+    <div class="card"><h3>👑 Admin</h3><p><code>admin</code> / <code>AttendX@Admin2026</code></p><p style="color:var(--dim)">Manages teachers, settings, backups &amp; audit logs.</p></div>
+    <div class="card"><h3>🧑‍🏫 Teacher</h3><p><code>teacher1</code> / <code>AttendX@Teacher2026</code></p><p style="color:var(--dim)">Takes attendance, enrolls students, exports reports.</p></div>
+  </div>
+  <p style="color:var(--amber)">⚠️ Change these passwords immediately after first sign-in (Teachers page).</p>
+</section>
+
+<section class="wrap reveal">
+  <h2>Stuck? <span class="grad">Common fixes</span></h2>
+  <details><summary>“python is not recognized”</summary><p>Reinstall Python from python.org and tick <b>Add python.exe to PATH</b>, then reopen PowerShell. Verify with <code>py -3.13 --version</code>.</p></details>
+  <details><summary>“cannot be loaded because running scripts is disabled”</summary><p>Run <code>powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1</code> — or just double-click <code>setup_windows.bat</code>, which does this for you.</p></details>
+  <details><summary>Port 8000 already in use</summary><p>Another ATTENDX instance is running. Close its PowerShell window, or stop the process using port 8000 and try again.</p></details>
+  <details><summary>Camera shows black / no video</summary><p>Allow camera permission in the browser, close other apps using the camera (Zoom/Teams), and try the Manual or QR attendance — they always work.</p></details>
+</section>
+
+<footer>
+  <p>ATTENDX © 2026 · Designed &amp; developed by <b>Namith RN</b></p>
+  <p><a href="../README.md">← Back to README</a> · <a href="https://namithrn.vercel.app">Portfolio</a> · <a href="https://github.com/NamithRN">GitHub</a></p>
+</footer>
+
+<script>
+  // scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // checklist
+  document.querySelectorAll('#checks li').forEach(li => li.querySelector('.box').onclick = () => li.classList.toggle('done'));
+
+  // terminal simulation
+  const term = document.getElementById('term'), runBtn = document.getElementById('runBtn');
+  const script = [
+    {t:'PS C:\\attendx> ', c:'p', type:1}, {t:'.\\setup_windows.ps1\n', c:'', type:1},
+    {t:'[1/5] Creating Python virtual environment ......... ', c:'dim'}, {t:'OK\n', c:'ok', step:1},
+    {t:'[2/5] Installing Python packages (FastAPI, OpenCV)\n', c:'dim'},
+    {t:'      [##########----------] 50%\n', c:'p', bar:50}, {t:'      [####################] 100%  ', c:'p', bar:100}, {t:'OK\n', c:'ok', step:2},
+    {t:'[3/5] Downloading AI models  YuNet + SFace (39 MB)  ', c:'dim'}, {t:'OK\n', c:'ok', step:3},
+    {t:'[4/5] Initializing SQLite database ................. ', c:'dim'}, {t:'OK\n', c:'ok', step:4},
+    {t:'[5/5] Building React frontend ...................... ', c:'dim'}, {t:'OK\n', c:'ok', step:5},
+    {t:'\nATTENDX setup complete!  You are ready. 🎉\n\n', c:'amber'},
+    {t:'PS C:\\attendx> ', c:'p', type:1}, {t:'.\\start_attendx.ps1\n', c:'', type:1},
+    {t:'Opening http://127.0.0.1:8000  ...  Welcome to ATTENDX', c:'vio'}
+  ];
+  let running = false;
+  function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+  function span(txt, cls){ const s = document.createElement('span'); if(cls) s.className = cls; s.textContent = txt; return s; }
+  runBtn.onclick = async () => {
+    if (running) return; running = true; runBtn.textContent = 'Running…'; runBtn.disabled = true;
+    term.innerHTML = ''; document.querySelectorAll('.step').forEach(s => s.classList.remove('done'));
+    const cur = span('', ''); cur.className = 'cursor'; term.appendChild(cur);
+    for (const seg of script) {
+      if (seg.type) { // typing
+        for (const ch of seg.t) { cur.before(span(ch, seg.c)); await sleep(34); }
+      } else {
+        cur.before(span(seg.t, seg.c));
+        if (seg.step) document.querySelector(`[data-step="${seg.step}"]`).classList.add('done');
+        await sleep(seg.bar ? 420 : 240);
+      }
+    }
+    cur.remove(); runBtn.textContent = '↻ Run again'; runBtn.disabled = false; running = false;
+  };
+  // auto-run once when scrolled into view
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { runBtn.click(); o.disconnect(); } }, {threshold:.4}).observe(term);
+</script>
+</body>
+</html>

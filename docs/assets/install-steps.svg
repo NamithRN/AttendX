@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="270" viewBox="0 0 1200 270" role="img" aria-label="Setup does 5 things automatically">
+  <rect width="1200" height="270" rx="24" fill="#0B0F1A"/>
+  <text x="600" y="44" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" fill="#E2E8F0">One script. <tspan fill="#34D399">Five automatic steps.</tspan> <tspan fill="#64748B" font-size="16" font-weight="600">— you just watch ☕</tspan></text>
+
+  <!-- progress track -->
+  <rect x="120" y="72" width="960" height="12" rx="6" fill="#1E293B"/>
+  <rect x="120" y="72" height="12" rx="6" fill="#34D399">
+    <animate attributeName="width" values="0;192;384;576;768;960;960;0" keyTimes="0;0.15;0.3;0.45;0.6;0.75;0.92;1" dur="8s" repeatCount="indefinite"/>
+  </rect>
+
+  <g font-family="Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <!-- step 1 -->
+    <g>
+      <circle cx="180" cy="150" r="34" fill="#13203A" stroke="#22D3EE" stroke-width="2"/>
+      <text x="180" y="160" font-size="24">🐍</text>
+      <text x="180" y="212" font-size="14" font-weight="700" fill="#E2E8F0">Virtual env</text>
+      <text x="180" y="232" font-size="12" fill="#64748B">isolated Python</text>
+      <text x="180" y="122" font-size="20" font-weight="900" fill="#34D399">✓
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.12;0.16;0.9;1" dur="8s" repeatCount="indefinite"/>
+      </text>
+    </g>
+    <!-- step 2 -->
+    <g>
+      <circle cx="380" cy="150" r="34" fill="#13203A" stroke="#22D3EE" stroke-width="2"/>
+      <text x="380" y="160" font-size="24">📦</text>
+      <text x="380" y="212" font-size="14" font-weight="700" fill="#E2E8F0">Packages</text>
+      <text x="380" y="232" font-size="12" fill="#64748B">FastAPI + OpenCV</text>
+      <text x="380" y="122" font-size="20" font-weight="900" fill="#34D399">✓
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.27;0.31;0.9;1" dur="8s" repeatCount="indefinite"/>
+      </text>
+    </g>
+    <!-- step 3 -->
+    <g>
+      <circle cx="580" cy="150" r="34" fill="#13203A" stroke="#22D3EE" stroke-width="2"/>
+      <text x="580" y="160" font-size="24">🧠</text>
+      <text x="580" y="212" font-size="14" font-weight="700" fill="#E2E8F0">AI models</text>
+      <text x="580" y="232" font-size="12" fill="#64748B">YuNet + SFace · 39 MB</text>
+      <text x="580" y="122" font-size="20" font-weight="900" fill="#34D399">✓
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.42;0.46;0.9;1" dur="8s" repeatCount="indefinite"/>
+      </text>
+    </g>
+    <!-- step 4 -->
+    <g>
+      <circle cx="780" cy="150" r="34" fill="#13203A" stroke="#22D3EE" stroke-width="2"/>
+      <text x="780" y="160" font-size="24">🗄️</text>
+      <text x="780" y="212" font-size="14" font-weight="700" fill="#E2E8F0">Database</text>
+      <text x="780" y="232" font-size="12" fill="#64748B">SQLite + accounts</text>
+      <text x="780" y="122" font-size="20" font-weight="900" fill="#34D399">✓
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.57;0.61;0.9;1" dur="8s" repeatCount="indefinite"/>
+      </text>
+    </g>
+    <!-- step 5 -->
+    <g>
+      <circle cx="980" cy="150" r="34" fill="#0A2E22" stroke="#34D399" stroke-width="2"/>
+      <text x="980" y="160" font-size="24">🌐</text>
+      <text x="980" y="212" font-size="14" font-weight="700" fill="#E2E8F0">Frontend</text>
+      <text x="980" y="232" font-size="12" fill="#64748B">React app built</text>
+      <text x="980" y="122" font-size="20" font-weight="900" fill="#34D399">✓
+        <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.72;0.76;0.9;1" dur="8s" repeatCount="indefinite"/>
+      </text>
+    </g>
+  </g>
+</svg>

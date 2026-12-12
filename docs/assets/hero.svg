@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-label="ATTENDX — Intelligent Classroom Attendance System">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B0F1A"/>
+      <stop offset="0.55" stop-color="#111A33"/>
+      <stop offset="1" stop-color="#1B1035"/>
+    </linearGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="0.5" stop-color="#A78BFA"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#F472B6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1E2A4A" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glowC"><stop offset="0" stop-color="#22D3EE" stop-opacity="0.35"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowV"><stop offset="0" stop-color="#A78BFA" stop-opacity="0.35"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <rect width="1200" height="440" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="440" rx="24" fill="url(#grid)"/>
+
+  <!-- floating glows -->
+  <circle cx="180" cy="90" r="150" fill="url(#glowC)">
+    <animateTransform attributeName="transform" type="translate" values="0 0; 40 25; 0 0" dur="7s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1020" cy="350" r="170" fill="url(#glowV)">
+    <animateTransform attributeName="transform" type="translate" values="0 0; -45 -20; 0 0" dur="9s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- floating dots -->
+  <g fill="#22D3EE">
+    <circle cx="90" cy="330" r="4"><animate attributeName="cy" values="330;310;330" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="540" cy="70" r="3" fill="#A78BFA"><animate attributeName="cy" values="70;90;70" dur="5s" repeatCount="indefinite"/></circle>
+    <circle cx="1120" cy="90" r="4" fill="#F472B6"><animate attributeName="cy" values="90;70;90" dur="4.5s" repeatCount="indefinite"/></circle>
+    <circle cx="620" cy="380" r="3" fill="#34D399"><animate attributeName="cy" values="380;360;380" dur="6s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- left copy -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="70" y="62" width="210" height="34" rx="17" fill="#0F2A3D" stroke="#22D3EE" stroke-opacity="0.5"/>
+    <text x="175" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#22D3EE" letter-spacing="2">●  LOCAL-FIRST AI</text>
+
+    <text x="68" y="168" font-size="92" font-weight="900" fill="url(#title)" letter-spacing="2">ATTENDX</text>
+    <text x="70" y="205" font-size="24" font-weight="600" fill="#E2E8F0">Intelligent Classroom Attendance System</text>
+    <text x="70" y="238" font-size="17" fill="#94A3B8">Face recognition + QR + Manual — 100% offline on a classroom laptop.</text>
+    <text x="70" y="262" font-size="17" fill="#94A3B8">No cloud. No paid APIs. No raw face photos stored. Ever.</text>
+
+    <!-- animated underline -->
+    <rect x="70" y="282" height="6" rx="3" fill="url(#line)">
+      <animate attributeName="width" values="120;420;120" dur="5s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- pills -->
+    <g font-size="14" font-weight="700">
+      <rect x="70" y="310" width="150" height="38" rx="19" fill="#13203A" stroke="#334155"/>
+      <text x="145" y="334" text-anchor="middle" fill="#E2E8F0">⚡ 5-min setup</text>
+      <rect x="232" y="310" width="150" height="38" rx="19" fill="#13203A" stroke="#334155"/>
+      <text x="307" y="334" text-anchor="middle" fill="#E2E8F0">🔒 Privacy-first</text>
+      <rect x="394" y="310" width="170" height="38" rx="19" fill="#13203A" stroke="#334155"/>
+      <text x="479" y="334" text-anchor="middle" fill="#E2E8F0">📶 Works offline</text>
+    </g>
+  </g>
+
+  <!-- right: face scan illustration -->
+  <g>
+    <circle cx="920" cy="215" r="128" fill="none" stroke="#22D3EE" stroke-opacity="0.25" stroke-width="2">
+      <animate attributeName="r" values="118;138;118" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="stroke-opacity" values="0.35;0.05;0.35" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <ellipse cx="920" cy="215" rx="72" ry="92" fill="#0B1226" stroke="#E2E8F0" stroke-width="3"/>
+    <path d="M848 200 A72 92 0 0 1 992 200" fill="none" stroke="#A78BFA" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="892" cy="200" rx="10" ry="8" fill="#E2E8F0"/>
+    <ellipse cx="948" cy="200" rx="10" ry="8" fill="#E2E8F0"/>
+    <path d="M920 205 L912 232 L928 232" fill="none" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M895 252 A28 18 0 0 0 945 252" fill="none" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round"/>
+    <!-- corner brackets -->
+    <g stroke="#22D3EE" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M812 130 H842 M812 130 V160"/>
+      <path d="M1028 130 H998 M1028 130 V160"/>
+      <path d="M812 300 H842 M812 300 V270"/>
+      <path d="M1028 300 H998 M1028 300 V270"/>
+    </g>
+    <!-- scan line -->
+    <rect x="812" y="130" width="216" height="4" fill="#22D3EE">
+      <animate attributeName="y" values="130;296;130" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="812" y="130" width="216" height="18" fill="#22D3EE" opacity="0.15">
+      <animate attributeName="y" values="122;288;122" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+    <!-- result pill -->
+    <g>
+      <rect x="800" y="322" width="240" height="40" rx="20" fill="#052E22" stroke="#34D399"/>
+      <text x="920" y="347" text-anchor="middle" font-family="Consolas, monospace" font-size="15" font-weight="700" fill="#34D399">✓ PRESENT  98.2%</text>
+      <animate attributeName="opacity" values="0.4;1;0.4" dur="3.2s" repeatCount="indefinite"/>
+    </g>
+  </g>
+</svg>

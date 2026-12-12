@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="How ATTENDX works: Camera, Detect, Recognize, Mark Present">
+  <defs>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16213C"/><stop offset="1" stop-color="#0D1528"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="330" rx="24" fill="#0B0F1A"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="800" fill="#E2E8F0">How it works — <tspan fill="#22D3EE">in 4 steps</tspan></text>
+
+  <!-- connectors -->
+  <g stroke="#22D3EE" stroke-width="3" stroke-dasharray="10 8" fill="none">
+    <line x1="295" y1="165" x2="365" y2="165">
+      <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="0.9s" repeatCount="indefinite"/>
+    </line>
+    <line x1="545" y1="165" x2="615" y2="165">
+      <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="0.9s" repeatCount="indefinite"/>
+    </line>
+    <line x1="795" y1="165" x2="865" y2="165">
+      <animate attributeName="stroke-dashoffset" from="0" to="-36" dur="0.9s" repeatCount="indefinite"/>
+    </line>
+  </g>
+  <g fill="#22D3EE" font-size="18">
+    <text x="330" y="172" text-anchor="middle">›</text>
+    <text x="580" y="172" text-anchor="middle">›</text>
+    <text x="830" y="172" text-anchor="middle">›</text>
+  </g>
+
+  <!-- card 1 -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="55" y="85" width="240" height="180" rx="18" fill="url(#card)" stroke="#22D3EE" stroke-opacity="0.45"/>
+    <circle cx="175" cy="150" r="34" fill="#0F2A3D">
+      <animate attributeName="r" values="32;38;32" dur="2.4s" repeatCount="indefinite"/>
+    </circle>
+    <text x="175" y="162" text-anchor="middle" font-size="32">📷</text>
+    <text x="175" y="212" text-anchor="middle" font-size="19" font-weight="800" fill="#E2E8F0">1 · Camera</text>
+    <text x="175" y="236" text-anchor="middle" font-size="13" fill="#94A3B8">Webcam / USB / RTSP</text>
+    <text x="175" y="254" text-anchor="middle" font-size="13" fill="#94A3B8">live preview in browser</text>
+  </g>
+  <!-- card 2 -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="305" y="85" width="240" height="180" rx="18" fill="url(#card)" stroke="#A78BFA" stroke-opacity="0.45"/>
+    <circle cx="425" cy="150" r="34" fill="#221A3D">
+      <animate attributeName="r" values="32;38;32" dur="2.4s" begin="0.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="425" y="162" text-anchor="middle" font-size="32">🔍</text>
+    <text x="425" y="212" text-anchor="middle" font-size="19" font-weight="800" fill="#E2E8F0">2 · Detect</text>
+    <text x="425" y="236" text-anchor="middle" font-size="13" fill="#94A3B8">YuNet finds faces</text>
+    <text x="425" y="254" text-anchor="middle" font-size="13" fill="#94A3B8">+ 5 facial landmarks</text>
+  </g>
+  <!-- card 3 -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="555" y="85" width="240" height="180" rx="18" fill="url(#card)" stroke="#F472B6" stroke-opacity="0.45"/>
+    <circle cx="675" cy="150" r="34" fill="#3D1A2E">
+      <animate attributeName="r" values="32;38;32" dur="2.4s" begin="1.2s" repeatCount="indefinite"/>
+    </circle>
+    <text x="675" y="162" text-anchor="middle" font-size="32">🧠</text>
+    <text x="675" y="212" text-anchor="middle" font-size="19" font-weight="800" fill="#E2E8F0">3 · Recognize</text>
+    <text x="675" y="236" text-anchor="middle" font-size="13" fill="#94A3B8">SFace matches 128-D</text>
+    <text x="675" y="254" text-anchor="middle" font-size="13" fill="#94A3B8">encrypted face template</text>
+  </g>
+  <!-- card 4 -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="805" y="85" width="240" height="180" rx="18" fill="url(#card)" stroke="#34D399" stroke-opacity="0.55"/>
+    <circle cx="925" cy="150" r="34" fill="#0A2E22">
+      <animate attributeName="r" values="32;38;32" dur="2.4s" begin="1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="925" y="162" text-anchor="middle" font-size="32">✅</text>
+    <text x="925" y="212" text-anchor="middle" font-size="19" font-weight="800" fill="#E2E8F0">4 · Mark Present</text>
+    <text x="925" y="236" text-anchor="middle" font-size="13" fill="#94A3B8">teacher reviews,</text>
+    <text x="925" y="254" text-anchor="middle" font-size="13" fill="#94A3B8">then finalizes roll call</text>
+  </g>
+
+  <text x="600" y="305" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#64748B">No face match? No problem — Manual &amp; QR attendance are always available. Nobody is ever auto-penalized.</text>
+</svg>
